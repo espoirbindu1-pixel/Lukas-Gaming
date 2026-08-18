@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUKAS GAMING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3a 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(90deg, #ff6b00, #ff9500);
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border-left: 4px solid #ff6b00;
+            padding-left: 15px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 0, 0.3);
+        }
+
+        .game-image {
+            height: 160px;
+            background: linear-gradient(45deg, #2a2a5a, #3a3a7a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+
+        .game-price {
+            font-size: 1.1rem;
+            color: #00ff88;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #ff6b00, #ff9500);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            opacity: 0.9;
+        }
+
+        .new-games {
+            background: rgba(255, 107, 0, 0.1);
+            border: 2px dashed #ff6b00;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 50px;
+        }
+
+        .new-games textarea {
+            width: 100%;
+            min-height: 120px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: white;
+            padding: 15px;
+            margin-top: 15px;
+            resize: vertical;
+        }
+
+        /* Modal Paiement */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a3a, #2a2a5a);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 420px;
+            width: 90%;
+            border: 2px solid #ff6b00;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+            text-align: center;
+        }
+
+        .payment-box {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-box h3 {
+            color: #ff6b00;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .number-display {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-align: center;
+            padding: 12px;
+            background: rgba(0,255,136,0.1);
+            border-radius: 8px;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ddd;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .confirm-btn {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(90deg, #00c853, #00e676);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            color: #00ff88;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0,255,136,0.1);
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎮 LUKAS GAMING</h1>
+        <p>Les meilleurs jeux, téléchargement facile !</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Section Nouveaux Jeux -->
+        <div class="new-games">
+            <h2 class="section-title">🆕 Ajouter un nouveau jeu</h2>
+            <p style="color:#aaa; font-size:0.9rem;">Cet espace est pour toi, Lukas : ajoute ici tes nouveaux jeux à venir !</p>
+            <textarea placeholder="Écris ici les nouveaux jeux bientôt disponibles..."></textarea>
+        </div>
+
+        <!-- Section Jeux Populaires -->
+        <h2 class="section-title">🔥 Jeux Populaires</h2>
+        <div class="games-grid">
+            
+            <div class="game-card">
+                <div class="game-image">🎯</div>
+                <div class="game-info">
+                    <h3 class="game-name">Jeu de Combat Pro</h3>
+                    <p class="game-price">500 CDF</p>
+                    <button class="download-btn" onclick="openPaymentModal('Jeu de Combat Pro', 500, 'lien_vers_jeu1')">Télécharger</button>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-image">🏎️</div>
+                <div class="game-info">
+                    <h3 class="game-name">Course Ultra Rapide</h3>
+                    <p class="game-price">800 CDF</p>
+                    <button class="download-btn" onclick="openPaymentModal('Course Ultra Rapide', 800, 'lien_vers_jeu2')">Télécharger</button>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-image">⚽</div>
+                <div class="game-info">
+                    <h3 class="game-name">Foot Champion</h3>
+                    <p class="game-price">1 000 CDF</p>
+                    <button class="download-btn" onclick="openPaymentModal('Foot Champion', 1000, 'lien_vers_jeu3')">Télécharger</button>
+                </div>
+            </div>
+
+            <!-- Tu peux ajouter d'autres jeux ici -->
+
+        </div>
+
+    </div>
+
+    <!-- Modal de Paiement Airtel Money -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <h2 class="modal-title">💳 Paiement Airtel Money</h2>
+            
+            <div class="payment-box">
+                <h3>Envoyer l'argent à :</h3>
+                <div class="number-display">+243 971 580 689</div>
+                <p style="text-align:center; font-size:0.9rem; color:#aaa;">Numéro Airtel Money — LUKAS GAMING</p>
+            </div>
+
+            <div class="form-group">
+                <label>Jeu :</label>
+                <input type="text" id="gameName" readonly style="color:#ffcc00; font-weight:bold;">
+            </div>
+
+            <div class="form-group">
+                <label>Montant à payer :</label>
+                <input type="text" id="gamePrice" readonly style="color:#00ff88; font-weight:bold;">
+            </div>
+
+            <div class="form-group">
+                <label>Numéro de téléphone qui a payé :</label>
+                <input type="tel" id="payerNumber" placeholder="Ex: +243 812 345 678" required>
+            </div>
+
+            <div class="btn-group">
+                <button class="cancel-btn" onclick="closeModal()">Annuler</button>
+                <button class="confirm-btn" onclick="confirmPayment()">J'ai payé ✅</button>
+            </div>
+
+            <div class="success-message" id="successMsg">
+                🎉 Paiement enregistré !<br>
+                Tu recevras le lien de téléchargement après confirmation.<br>
+                <a id="downloadLink" href="" target="_blank" style="color:#ffcc00; text-decoration:underline;">Ou clique ici pour télécharger</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 LUKAS GAMING — Tous droits réservés</p>
+        <p style="font-size:0.8rem; margin-top:8px;">Paiement sécurisé via Airtel Money : +243 971 580 689</p>
+    </footer>
+
+    <script>
+        let currentGameLink = '';
+
+        // Ouvrir la fenêtre de paiement
+        function openPaymentModal(gameName, price, downloadLink) {
+            document.getElementById('gameName').value = gameName;
+            document.getElementById('gamePrice').value = price + ' CDF';
+            currentGameLink = downloadLink;
+            document.getElementById('successMsg').style.display = 'none';
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        // Fermer la fenêtre
+        function closeModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+            document.getElementById('payerNumber').value = '';
+        }
+
+        // Confirmer le paiement
+        function confirmPayment() {
+            const payerNumber = document.getElementById('payerNumber').value;
+            
+            if (!payerNumber || payerNumber.length < 8) {
+                alert('⚠️ Entre ton numéro de téléphone qui a payé !');
+                return;
+            }
+
+            // Simuler l'enregistrement — dans la réalité, il faut une API
+            console.log('Paiement reçu :');
+            console.log('Jeu :', document.getElementById('gameName').value);
+            console.log('Montant :', document.getElementById('gamePrice').value);
+            console.log('Payé par :', payerNumber);
+            console.log('À envoyer sur : +243 971 580 689');
+
+            // Afficher le message de succès
+            document.getElementById('successMsg').style.display = 'block';
+            document.getElementById('downloadLink').href = 'https://play.google.com/store'; // Remplace par ton vrai lien
+
+            // Ici, en vrai, tu devrais recevoir une notification pour valider manuellement
+            alert('✅ Merci ! Vérifie ton Airtel Money (+243 971 580 689) et confirme pour donner accès au téléchargement.');
+        }
+    </script>
+
+</body>
+</html>
